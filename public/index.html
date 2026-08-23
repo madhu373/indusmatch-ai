@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IndusMatch AI - Intelligent Industrial Product Intelligence Engine</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Chart.js for data visualization -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+
+  <!-- Main App Layout -->
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#00f2fe" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M2 17L12 22L22 17" stroke="#00f2fe" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M2 12L12 17L22 12" stroke="#00f2fe" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <h2>INDUSMATCH</h2>
+          <span class="logo-sub">AI PLATFORM</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-item active" data-tab="landing">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">Home Gateway</span>
+        </button>
+        <button class="nav-item" data-tab="dashboard">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">Intelligence Center</span>
+        </button>
+        <button class="nav-item" data-tab="analysis">
+          <span class="nav-icon">🔎</span>
+          <span class="nav-label">Product Analyzer</span>
+        </button>
+        <button class="nav-item" data-tab="compatibility">
+          <span class="nav-icon">🔌</span>
+          <span class="nav-label">Compatibility Hub</span>
+        </button>
+        <button class="nav-item" data-tab="replacement">
+          <span class="nav-icon">♻️</span>
+          <span class="nav-label">Replacement Engine</span>
+        </button>
+        <button class="nav-item" data-tab="architecture">
+          <span class="nav-icon">⚙️</span>
+          <span class="nav-label">AI Agent Arch</span>
+        </button>
+      </nav>
+
+      <!-- Active Agents Monitor Panel in Sidebar -->
+      <div class="agent-monitor-panel">
+        <div class="panel-header">
+          <span class="pulse-dot green"></span>
+          <h4>ACTIVE AGENT SWARM</h4>
+        </div>
+        <div class="agent-list">
+          <div class="agent-mini-item" id="mini-extraction-agent">
+            <span class="agent-dot green"></span>
+            <span>Extraction Agent</span>
+          </div>
+          <div class="agent-mini-item" id="mini-identity-agent">
+            <span class="agent-dot green"></span>
+            <span>Identity Agent</span>
+          </div>
+          <div class="agent-mini-item" id="mini-validation-agent">
+            <span class="agent-dot green"></span>
+            <span>Validation Agent</span>
+          </div>
+          <div class="agent-mini-item" id="mini-compatibility-agent">
+            <span class="agent-dot green"></span>
+            <span>Compatibility Agent</span>
+          </div>
+          <div class="agent-mini-item" id="mini-replacement-agent">
+            <span class="agent-dot green"></span>
+            <span>Replacement Agent</span>
+          </div>
+          <div class="agent-mini-item" id="mini-explain-agent">
+            <span class="agent-dot green"></span>
+            <span>Explainability Agent</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="sidebar-footer">
+        <div class="connection-status">
+          <span class="status-dot green"></span>
+          <span class="status-text">Backend API Connected</span>
+        </div>
+        <div class="version">v1.0.0 (Hackathon Build)</div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Top Header Controls -->
+      <header class="main-header">
+        <div class="header-title">
+          <h1 id="view-title">Home Gateway</h1>
+          <p id="view-subtitle" class="text-secondary">Welcome to the IndusMatch AI Enterprise Suite</p>
+        </div>
+        
+        <div class="header-actions">
+          <button id="btn-start-demo" class="btn btn-primary btn-glow">
+            <span class="btn-icon">⚡</span>
+            <span>Run Walkthrough Demo</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Floating Walkthrough Controller -->
+      <div id="demo-controller" class="demo-controller hidden">
+        <div class="demo-header">
+          <div class="demo-badge">DEMO MODE RUNNING</div>
+          <button id="btn-close-demo" class="btn-close">&times;</button>
+        </div>
+        <div class="demo-body">
+          <h4 id="demo-step-title">Step 1: Scan Incomplete Product</h4>
+          <p id="demo-step-desc">Loading metadata specs from mock file stream...</p>
+          <div class="demo-progress">
+            <div id="demo-progress-fill" class="progress-bar-fill" style="width: 16%;"></div>
+          </div>
+        </div>
+        <div class="demo-footer">
+          <span id="demo-step-indicator" class="step-num">Step 1 of 6</span>
+          <div class="demo-controls">
+            <button id="btn-prev-demo" class="btn btn-secondary btn-sm" disabled>Back</button>
+            <button id="btn-next-demo" class="btn btn-accent btn-sm">Next Step</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- APP VIEWS CONTAINER -->
+      <div class="views-wrapper">
+        
+        <!-- 1. LANDING PAGE VIEW -->
+        <section id="view-landing" class="app-view active">
+          <div class="hero-section">
+            <h1 class="hero-title">INDUSMATCH AI</h1>
+            <p class="hero-tagline">“From Unknown Product to Intelligent Industrial Decision.”</p>
+            <p class="hero-desc">
+              Transform fragmented, obsolete, or conflicting product datasheets and catalogs into verified, compatible, and actionable industrial database profiles.
+            </p>
+            <div class="hero-buttons">
+              <button class="btn btn-primary btn-lg" onclick="switchTab('analysis')">Analyze Product</button>
+              <button class="btn btn-secondary btn-lg" onclick="switchTab('compatibility')">Compare Compatibility</button>
+              <button class="btn btn-accent btn-lg" id="btn-view-demo-landing">Run Full Demo</button>
+            </div>
+          </div>
+
+          <!-- Animated Workflow Visualizer -->
+          <div class="workflow-card">
+            <h3>Automated Product Intelligence Workflow</h3>
+            <div class="workflow-visualizer">
+              <div class="wf-node" data-label="inputs">
+                <div class="wf-icon">📄</div>
+                <div class="wf-title">Product Inputs</div>
+                <div class="wf-details">Image / PDF / Excel / Text</div>
+              </div>
+              <div class="wf-arrow pulse-arrow"></div>
+              <div class="wf-node wf-node-glow" data-label="engine">
+                <div class="wf-icon spinner-gear">⚙️</div>
+                <div class="wf-title">AI Extraction Engine</div>
+                <div class="wf-details">Multimodal Extraction Swarm</div>
+              </div>
+              <div class="wf-arrow pulse-arrow"></div>
+              <div class="wf-node" data-label="identity">
+                <div class="wf-icon">🔍</div>
+                <div class="wf-title">Product Identity Agent</div>
+                <div class="wf-details">Identity & Conflict Scan</div>
+              </div>
+              <div class="wf-arrow pulse-arrow"></div>
+              <div class="wf-node" data-label="decision">
+                <div class="wf-icon">🎯</div>
+                <div class="wf-title">Intelligent Action</div>
+                <div class="wf-details">Compatibility & Replacements</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Core Capability Grid -->
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feat-icon">🏷️</div>
+              <h4>Identity & Duplicate Detection</h4>
+              <p>Resolve multiple versions, variants, or different distributor SKU codes to a single master product record with AI matching scores.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feat-icon">⚠️</div>
+              <h4>Specification Conflict Solver</h4>
+              <p>Cross-references manufacturer catalogs, vendor listings, and physical details to spot data conflicts, recommending verified specs based on AI consensus.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feat-icon">🔌</div>
+              <h4>NEMA Compatibility Analyzer</h4>
+              <p>Compares critical physical, electrical, and operating properties of two components to detect mismatches before staging hardware purchases.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feat-icon">♻️</div>
+              <h4>Obsolete Replacement Engine</h4>
+              <p>Recommends the best modern component matches for discontinued legacy products, complete with retrofit advice and modification warnings.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. PRODUCT INTELLIGENCE DASHBOARD VIEW -->
+        <section id="view-dashboard" class="app-view">
+          <!-- Overall Summary Cards -->
+          <div class="stats-row">
+            <div class="stat-card">
+              <span class="stat-label">Products Analyzed</span>
+              <span class="stat-value" id="stat-analyzed">0</span>
+              <span class="stat-trend green">↑ 12% this week</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Duplicate Matches</span>
+              <span class="stat-value" id="stat-duplicates">0</span>
+              <span class="stat-trend orange">3 needing action</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Conflicts Found</span>
+              <span class="stat-value text-red" id="stat-conflicts">0</span>
+              <span class="stat-trend red">2 high severity</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Obsolete Replacements</span>
+              <span class="stat-value text-accent" id="stat-replacements">0</span>
+              <span class="stat-trend green">100% matched</span>
+            </div>
+          </div>
+
+          <!-- Dashboard Charts & Main Scores -->
+          <div class="dashboard-grid">
+            
+            <!-- Left Side: Product Intelligence Score Meter -->
+            <div class="card panel-score">
+              <h3>Product Intelligence Rating</h3>
+              <div class="gauge-container">
+                <div class="circle-gauge">
+                  <svg viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="40" class="gauge-bg" />
+                    <circle cx="50" cy="50" r="40" class="gauge-fill" id="dashboard-gauge" style="stroke-dashoffset: 88;" />
+                  </svg>
+                  <div class="gauge-text">
+                    <span class="gauge-num" id="gauge-score-value">86</span>
+                    <span class="gauge-label">Score (0-100)</span>
+                  </div>
+                </div>
+              </div>
+              <div class="score-breakdown-list">
+                <div class="score-metric">
+                  <div class="sm-label"><span>Data Completeness</span><strong id="val-completeness">92%</strong></div>
+                  <div class="sm-bar"><div class="sm-fill bg-cyan" style="width: 92%;"></div></div>
+                </div>
+                <div class="score-metric">
+                  <div class="sm-label"><span>Data Consistency</span><strong id="val-consistency">78%</strong></div>
+                  <div class="sm-bar"><div class="sm-fill bg-red" style="width: 78%;"></div></div>
+                </div>
+                <div class="score-metric">
+                  <div class="sm-label"><span>Identity Confidence</span><strong id="val-confidence">94%</strong></div>
+                  <div class="sm-bar"><div class="sm-fill bg-cyan" style="width: 94%;"></div></div>
+                </div>
+                <div class="score-metric">
+                  <div class="sm-label"><span>Source Reliability</span><strong id="val-reliability">88%</strong></div>
+                  <div class="sm-bar"><div class="sm-fill bg-cyan" style="width: 88%;"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Side: Graphic Visualizations -->
+            <div class="card dashboard-charts">
+              <h3>Asset Intelligence Distributions</h3>
+              <div class="charts-row">
+                <div class="chart-box">
+                  <h5>Component Categories</h5>
+                  <canvas id="chart-categories" height="180"></canvas>
+                </div>
+                <div class="chart-box">
+                  <h5>Data Conflicts</h5>
+                  <canvas id="chart-conflicts" height="180"></canvas>
+                </div>
+              </div>
+            </div>
+            
+          </div>
+        </section>
+
+        <!-- 3. AI PRODUCT ANALYSIS VIEW -->
+        <section id="view-analysis" class="app-view">
+          <div class="analysis-layout">
+            
+            <!-- Input Form Box -->
+            <div class="card input-card">
+              <h3>Upload Product Datasheets or Input Model</h3>
+              
+              <!-- Input Type Selectors -->
+              <div class="input-tabs">
+                <button class="tab-btn active" data-type="text">Model Name / Text</button>
+                <button class="tab-btn" data-type="file">Image / PDF</button>
+                <button class="tab-btn" data-type="data">Excel / CSV Data</button>
+              </div>
+
+              <!-- Text/Model Input form -->
+              <div id="input-pane-text" class="input-pane active">
+                <div class="form-group">
+                  <label for="input-model-name">Enter Model Number or Description</label>
+                  <input type="text" id="input-model-name" placeholder="e.g. X200-A" value="X200-A">
+                </div>
+              </div>
+
+              <!-- File drag/drop Input mock -->
+              <div id="input-pane-file" class="input-pane">
+                <div class="file-drop-area" id="file-drop-zone">
+                  <span class="file-icon">📁</span>
+                  <p class="drop-text">Drag and drop product images or PDF datasheets here</p>
+                  <span class="btn btn-secondary btn-sm">Browse Files</span>
+                  <input type="file" id="real-file-input" style="display:none">
+                  <p id="file-upload-status" class="file-status-text"></p>
+                </div>
+              </div>
+
+              <!-- Excel input mock -->
+              <div id="input-pane-data" class="input-pane">
+                <div class="form-group">
+                  <label for="csv-input-data">Paste Spreadsheet Data (CSV format)</label>
+                  <textarea id="csv-input-data" rows="5" placeholder="Model,Voltage,Power,Manufacturer&#10;X200-A,230V,2 HP,IndusCorp"></textarea>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button id="btn-run-analysis" class="btn btn-primary btn-glow">Analyze with AI</button>
+              </div>
+            </div>
+
+            <!-- Console Log Output (Swarm processing animation) -->
+            <div class="card console-card">
+              <h3>AI Agent Execution Swarm</h3>
+              <div class="console-box" id="console-output">
+                <div class="console-placeholder">Awaiting input for analysis... Click "Analyze with AI" to invoke agent swarm.</div>
+              </div>
+            </div>
+            
+          </div>
+
+          <!-- Analysis Results Section (Populated dynamically) -->
+          <div id="analysis-results" class="analysis-results-section hidden">
+            
+            <div class="results-grid">
+              
+              <!-- Left Pane: Unified Product Profile Card -->
+              <div class="card result-profile-card">
+                <div class="card-header-badge">
+                  <h3>Verified Product Profile</h3>
+                  <span class="badge active" id="profile-status-badge">ACTIVE</span>
+                </div>
+                <div class="profile-details-list">
+                  <div class="profile-row">
+                    <span class="profile-label">Product Name:</span>
+                    <span class="profile-val" id="prof-name">-</span>
+                  </div>
+                  <div class="profile-row">
+                    <span class="profile-label">Model Number:</span>
+                    <span class="profile-val text-cyan font-mono" id="prof-model">-</span>
+                  </div>
+                  <div class="profile-row">
+                    <span class="profile-label">Category:</span>
+                    <span class="profile-val" id="prof-category">-</span>
+                  </div>
+                  <div class="profile-row">
+                    <span class="profile-label">Power Spec:</span>
+                    <span class="profile-val" id="prof-power">-</span>
+                  </div>
+                  <div class="profile-row">
+                    <span class="profile-label">Operating Voltage:</span>
+                    <span class="profile-val" id="prof-voltage">-</span>
+                  </div>
+                  <div class="profile-row">
+                    <span class="profile-label">AI Identity Confidence:</span>
+                    <div class="conf-bar-wrapper">
+                      <span class="conf-num" id="prof-confidence">0%</span>
+                      <div class="sm-bar"><div id="prof-confidence-bar" class="sm-fill bg-cyan" style="width: 0%;"></div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Pane: Match Engine & Explanation -->
+              <div class="card matches-card">
+                <h3>AI Duplicate Match Scanner</h3>
+                <div class="table-container">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Possible Product Match</th>
+                        <th>Match Score</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="matches-table-body">
+                      <!-- Inserted dynamically -->
+                    </tbody>
+                  </table>
+                </div>
+                
+                <div class="explanation-box card-sub">
+                  <h5>Why did AI identify this match?</h5>
+                  <ul class="reasoning-list" id="matches-reasoning-list">
+                    <!-- Inserted dynamically -->
+                  </ul>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Validation/Conflict Panel -->
+            <div class="card conflicts-card" id="conflict-panel">
+              <div class="conflict-alert-header">
+                <span class="alert-icon">⚠️</span>
+                <h3>DATA SPECIFICATION CONFLICT DETECTED</h3>
+              </div>
+              <div class="table-container">
+                <table class="conflict-table">
+                  <thead>
+                    <tr>
+                      <th>Conflict Attribute</th>
+                      <th>Distributor Data</th>
+                      <th>Product Website</th>
+                      <th>Legacy Catalog</th>
+                      <th>AI Consensus Recommended Value</th>
+                    </tr>
+                  </thead>
+                  <tbody id="conflict-table-body">
+                    <!-- Dynamically populated -->
+                  </tbody>
+                </table>
+              </div>
+              
+              <div class="conflict-resolution-box">
+                <h5>Consensus & Validation Analysis (AI Evidence):</h5>
+                <p id="conflict-ai-explanation">-</p>
+                <div class="resolution-actions">
+                  <button class="btn btn-accent btn-sm" id="btn-accept-resolved-spec">Accept AI Resolved Specs</button>
+                  <button class="btn btn-secondary btn-sm" id="btn-flag-human-review">Flag for Manual QA Review</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 4. PRODUCT COMPATIBILITY ANALYZER VIEW -->
+        <section id="view-compatibility" class="app-view">
+          
+          <!-- Selectors Grid -->
+          <div class="compatibility-selectors">
+            
+            <div class="card component-select-card" id="card-product-a">
+              <h3>Source Component (Product A)</h3>
+              <div class="form-group">
+                <label for="select-prod-a">Select Product A</label>
+                <select id="select-prod-a" class="select-field">
+                  <!-- Loaded dynamically -->
+                </select>
+              </div>
+              <div class="comp-quick-spec" id="quick-spec-a">
+                <p class="font-mono text-cyan">ID: select a product</p>
+                <div class="detail-grid">
+                  <div><span>Category:</span> <strong id="spec-a-category">-</strong></div>
+                  <div><span>Power:</span> <strong id="spec-a-power">-</strong></div>
+                  <div><span>Voltage:</span> <strong id="spec-a-voltage">-</strong></div>
+                  <div><span>Shaft:</span> <strong id="spec-a-shaft">-</strong></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="compatibility-versus">VS</div>
+
+            <div class="card component-select-card" id="card-product-b">
+              <h3>Target System (Product B)</h3>
+              <div class="form-group">
+                <label for="select-prod-b">Select Product B</label>
+                <select id="select-prod-b" class="select-field">
+                  <!-- Loaded dynamically -->
+                </select>
+              </div>
+              <div class="comp-quick-spec" id="quick-spec-b">
+                <p class="font-mono text-cyan">ID: select a product</p>
+                <div class="detail-grid">
+                  <div><span>Category:</span> <strong id="spec-b-category">-</strong></div>
+                  <div><span>Power:</span> <strong id="spec-b-power">-</strong></div>
+                  <div><span>Voltage:</span> <strong id="spec-b-voltage">-</strong></div>
+                  <div><span>Shaft:</span> <strong id="spec-b-shaft">-</strong></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="form-actions center-action">
+            <button id="btn-analyze-compatibility" class="btn btn-primary btn-glow btn-lg">Analyze Compatibility</button>
+          </div>
+
+          <!-- Compatibility Output Results -->
+          <div id="compatibility-results" class="compatibility-results hidden">
+            
+            <div class="results-grid">
+              
+              <!-- Left Side: Compatibility Meter & Checklist -->
+              <div class="card comp-meter-card">
+                <h3>Compatibility Rating</h3>
+                <div class="comp-score-meter">
+                  <div class="meter-radial">
+                    <svg viewBox="0 0 100 100">
+                      <circle cx="50" cy="50" r="45" class="meter-bg" />
+                      <circle cx="50" cy="50" r="45" class="meter-fill" id="comp-gauge-fill" style="stroke-dashoffset: 36;" />
+                    </svg>
+                    <div class="meter-label">
+                      <span id="comp-score-num">87%</span>
+                      <small id="comp-verdict">Compatible</small>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="comp-checklist">
+                  <h5>System Check Details</h5>
+                  <div class="checklist-items" id="comp-checklist-container">
+                    <!-- Inserted dynamically -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Side: Interface Schema and Connection Diagram -->
+              <div class="card comp-diagram-card">
+                <h3>Physical & Electrical Interface Diagram</h3>
+                
+                <div class="diagram-board">
+                  <!-- Product A Node -->
+                  <div class="diag-node" id="diag-node-a">
+                    <div class="diag-node-title" id="diag-a-name">Motor X200-A</div>
+                    <div class="diag-node-spec font-mono" id="diag-a-spec">56C Frame / 1/2" Shaft</div>
+                  </div>
+                  
+                  <!-- Conductor Conduit Link -->
+                  <div class="diag-conduit">
+                    <div class="conduit-line animated-pulse"></div>
+                    <div class="conduit-adapter-box" id="diag-adapter-box">
+                      <span class="adapter-title">Interface Adaptor</span>
+                      <small id="diag-adapter-name">Coupling (5/8" to 1/2")</small>
+                    </div>
+                  </div>
+
+                  <!-- Product B Node -->
+                  <div class="diag-node" id="diag-node-b">
+                    <div class="diag-node-title" id="diag-b-name">Water Pump P300</div>
+                    <div class="diag-node-spec font-mono" id="diag-b-spec">56C Flange / 5/8" Shaft</div>
+                  </div>
+                </div>
+
+                <!-- Recommendation box -->
+                <div class="diagram-recommendation">
+                  <h5>AI Swarm Integration Assessment</h5>
+                  <p id="comp-recommendation-text">"Products can work together with a compatible connector adapter."</p>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- 5. OBSOLETE PRODUCT REPLACEMENT ENGINE VIEW -->
+        <section id="view-replacement" class="app-view">
+          <div class="card replacement-search-card">
+            <h3>Lifecycle Replacement Lookup</h3>
+            <p class="card-desc">Provide discontinued models or parts catalogs. The AI agent searches the active enterprise inventory to discover modern electrical and physical equivalents.</p>
+            <div class="form-inline">
+              <div class="form-group flex-grow">
+                <label for="search-obsolete-model">Obsolete Model Code</label>
+                <input type="text" id="search-obsolete-model" placeholder="e.g. ABC-100" value="ABC-100">
+              </div>
+              <button id="btn-search-replacement" class="btn btn-primary btn-glow">Find Replacement Match</button>
+            </div>
+            <div class="demo-quick-tags">
+              <span>Quick Demo Models:</span>
+              <button class="tag-btn-lite" onclick="setObsoleteField('ABC-100')">ABC-100 (Legacy Motor)</button>
+              <button class="tag-btn-lite" onclick="setObsoleteField('VFD-500')">VFD-500 (Legacy VFD Drive)</button>
+            </div>
+          </div>
+
+          <!-- Replacement Results (Dynamic) -->
+          <div id="replacement-results" class="replacement-results hidden">
+            
+            <div class="card recommended-header-card">
+              <div class="rec-title-wrap">
+                <span class="rec-icon">♻️</span>
+                <div>
+                  <h4>♻️ RECOMMENDED DIRECT REPLACEMENT</h4>
+                  <h2 id="rec-model-name" class="text-cyan">XYZ-200</h2>
+                  <p class="text-secondary" id="rec-full-name">Modern Industrial Motor XYZ-200</p>
+                </div>
+              </div>
+              <div class="rec-score-card">
+                <span class="score-label">AI Match Score</span>
+                <span class="score-value text-accent" id="rec-match-score">94%</span>
+              </div>
+            </div>
+
+            <div class="results-grid">
+              
+              <!-- Specification Side-by-Side Comparison -->
+              <div class="card replacement-specs-card">
+                <h3>Physical & Electrical Spec Comparison</h3>
+                <div class="table-container">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Specification</th>
+                        <th>Old Product (<span id="rep-label-old">ABC-100</span>)</th>
+                        <th>Replacement (<span id="rep-label-new">XYZ-200</span>)</th>
+                        <th>Status Check</th>
+                      </tr>
+                    </thead>
+                    <tbody id="replacement-table-body">
+                      <!-- Inserted dynamically -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Integration Warnings & Explanations -->
+              <div class="card replacement-explain-card">
+                <h3>Swarm Verification & Retrofit Advice</h3>
+                
+                <div class="warning-box" id="replacement-warnings-container">
+                  <!-- Warnings inserted here -->
+                </div>
+
+                <div class="explanation-box card-sub">
+                  <h5>Why was this replacement selected?</h5>
+                  <p id="replacement-ai-explanation">-</p>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 6. ADVANCED AI ARCHITECTURE VISUALIZATION VIEW -->
+        <section id="view-architecture" class="app-view">
+          <div class="card arch-intro-card">
+            <h3>Swarm Intelligence Node Topology</h3>
+            <p>Our platform orchestrates a sequence of autonomous AI agents communicating across the enterprise Product Knowledge Graph. The diagram below tracks live data paths and agent execution states.</p>
+          </div>
+
+          <!-- Architecture Visual Graph -->
+          <div class="architecture-visualizer-card card">
+            <div class="arch-canvas">
+              
+              <!-- Inputs Layer -->
+              <div class="arch-layer" id="layer-inputs">
+                <div class="arch-layer-title">DATA INPUTS</div>
+                <div class="arch-node-group">
+                  <div class="arch-node" id="node-img">
+                    <span class="node-icon">📷</span>
+                    <span>Images</span>
+                  </div>
+                  <div class="arch-node" id="node-pdf">
+                    <span class="node-icon">📄</span>
+                    <span>PDFs</span>
+                  </div>
+                  <div class="arch-node" id="node-excel">
+                    <span class="node-icon">📊</span>
+                    <span>Excel</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Connector Lines SVGs -->
+              <svg class="arch-connector-svg">
+                <!-- Lines from inputs to extraction agent -->
+                <line x1="160" y1="120" x2="300" y2="220" class="con-line" id="line-img-ext" />
+                <line x1="160" y1="220" x2="300" y2="220" class="con-line" id="line-pdf-ext" />
+                <line x1="160" y1="320" x2="300" y2="220" class="con-line" id="line-excel-ext" />
+
+                <!-- Extraction to Identity Agent -->
+                <line x1="420" y1="220" x2="490" y2="220" class="con-line" id="line-ext-ident" />
+
+                <!-- Identity Agent to sub-agents (Fork) -->
+                <line x1="610" y1="220" x2="680" y2="120" class="con-line" id="line-ident-dup" />
+                <line x1="610" y1="220" x2="680" y2="220" class="con-line" id="line-ident-conf" />
+                <line x1="610" y1="220" x2="680" y2="320" class="con-line" id="line-ident-comp" />
+
+                <!-- Sub-agents to Knowledge Graph -->
+                <line x1="820" y1="120" x2="890" y2="220" class="con-line" id="line-dup-kg" />
+                <line x1="820" y1="220" x2="890" y2="220" class="con-line" id="line-conf-kg" />
+                <line x1="820" y1="320" x2="890" y2="220" class="con-line" id="line-comp-kg" />
+
+                <!-- Knowledge Graph to Replacement Agent -->
+                <line x1="1010" y1="220" x2="1080" y2="220" class="con-line" id="line-kg-rep" />
+
+                <!-- Replacement Agent to Final Decision -->
+                <line x1="1200" y1="220" x2="1270" y2="220" class="con-line" id="line-rep-decision" />
+              </svg>
+
+              <!-- Agent Node: Extraction -->
+              <div class="arch-node-solo agent-node" id="node-agent-extraction">
+                <div class="agent-avatar">🤖</div>
+                <div class="agent-title">AI EXTRACTION AGENT</div>
+                <small class="agent-role">Parsing OCR & Metadata</small>
+                <div class="agent-status-indicator"><span class="pulse-dot green"></span>Ready</div>
+              </div>
+
+              <!-- Agent Node: Identity -->
+              <div class="arch-node-solo agent-node" id="node-agent-identity">
+                <div class="agent-avatar">🔍</div>
+                <div class="agent-title">PRODUCT IDENTITY AGENT</div>
+                <small class="agent-role">ERP / Match Engine</small>
+                <div class="agent-status-indicator"><span class="pulse-dot green"></span>Ready</div>
+              </div>
+
+              <!-- Processing Layer -->
+              <div class="arch-layer" id="layer-agents-fork">
+                <div class="arch-node-group">
+                  <div class="arch-node-solo sub-agent-node" id="node-sub-dup">
+                    <span class="agent-avatar-sm">🏷️</span>
+                    <span>Duplicate Detector</span>
+                    <small>Similarity Scanners</small>
+                  </div>
+                  <div class="arch-node-solo sub-agent-node" id="node-sub-conf">
+                    <span class="agent-avatar-sm">⚠️</span>
+                    <span>Conflict Resolver AI</span>
+                    <small>Consensus Scanners</small>
+                  </div>
+                  <div class="arch-node-solo sub-agent-node" id="node-sub-comp">
+                    <span class="agent-avatar-sm">🔌</span>
+                    <span>Compatibility AI</span>
+                    <small>Interface Matching</small>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Knowledge Graph Node -->
+              <div class="arch-node-solo graph-node" id="node-knowledge-graph">
+                <div class="graph-avatar">🕸️</div>
+                <div class="graph-title">PRODUCT KNOWLEDGE GRAPH</div>
+                <small class="graph-role">NEMA Standards & Inventory</small>
+                <div class="agent-status-indicator"><span class="pulse-dot green"></span>Synced</div>
+              </div>
+
+              <!-- Replacement Node -->
+              <div class="arch-node-solo agent-node" id="node-agent-replacement">
+                <div class="agent-avatar">♻️</div>
+                <div class="agent-title">REPLACEMENT AGENT</div>
+                <small class="agent-role">Retrofitting & Catalog Mapping</small>
+                <div class="agent-status-indicator"><span class="pulse-dot green"></span>Ready</div>
+              </div>
+
+              <!-- Final Output Node -->
+              <div class="arch-node-solo decision-node" id="node-final-decision">
+                <div class="decision-avatar">🎯</div>
+                <div class="decision-title">FINAL AI DECISION</div>
+                <small class="decision-role">Actionable Directives</small>
+                <div class="agent-status-indicator"><span class="pulse-dot green"></span>Optimized</div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
